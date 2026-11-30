@@ -32,7 +32,6 @@ eval "$(zoxide init --cmd j zsh)"
 # Instead of using launchd properly, just put them here so we don't forget
 launchctl setenv NEOVIDE_FRAME "buttonless"
 launchctl setenv NEOVIDE_TITLE_HIDDEN "true"
-launchctl setenv NEOVIDE_VSYNC "0"
 launchctl setenv NEOVIDE_FORK "0"
 
 neovide_bundle() {
@@ -40,6 +39,7 @@ neovide_bundle() {
     && cargo install --path . \
     && rm -rf ~/Code/neovide/target/aarch64-apple-darwin \
     && rm -rf ~/.cargo/bin/Neovide.app \
+    && cp ~/.cargo/bin/Neovide.icns ~/Code/neovide/extra/osx/Neovide.app/Contents/Resources/Neovide.icns \
     && GENERATE_BUNDLE_APP=true GENERATE_DMG=true ./macos-builder/run aarch64-apple-darwin \
     && mv ~/Code/neovide/target/aarch64-apple-darwin/release/bundle/osx/Neovide.app ~/.cargo/bin/ \
     && open ~/.cargo/bin/

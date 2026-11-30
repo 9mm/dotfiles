@@ -36,5 +36,10 @@ return {
       function() vim.cmd("Gitsigns reset_hunk") end,
       desc = "Git reset hunk",
     },
+    {
+      "<Leader>gs",
+      function() vim.cmd("Gitsigns stage_hunk") end,
+      desc = "Git stage hunk",
+    },
   },
 }

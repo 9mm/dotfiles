@@ -38,7 +38,6 @@ if vim.g.neovide then
 
   -- display
   -- vim.g.neovide_transparency = 0.98
-  vim.g.neovide_refresh_rate = 960 -- fps peaks over 1000+ (requires NEOVIDE_VSYNC=0)
   vim.g.neovide_refresh_rate_idle = 60
   vim.g.neovide_hide_mouse_when_typing = true
   vim.g.neovide_underline_stroke_scale = 1.2

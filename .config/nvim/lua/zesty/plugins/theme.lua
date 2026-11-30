@@ -28,17 +28,23 @@ return {
               ["@comment.warning"]        = { bg = mocha.none, fg = mocha.peach },
               ["@comment.danger"]         = { bg = mocha.none, fg = mocha.red },
               ["MiniHipatternsImportant"] = { bg = mocha.none, fg = mocha.yellow },
-              ["BufferCurrentMod"]        = { fg = mocha.sky },      -- barbar
+              ["BufferCurrentMod"]        = {}, -- barbar
               ["FloatermBorder"]          = { fg = mocha.surface2 }, -- floaterm
               ["Folded"]                  = { bg = mocha.mantle },
-              ["TelescopeSelection"]      = { bg = mocha.surface0 },
-              ["TreesitterContext"]       = { bg = mocha.mantle },   -- treesitter-context
+              ["TelescopeMatching"]       = { fg = mocha.blue                 },
+              ["TelescopeSelection"]      = { bg = mocha.surface0, fg = mocha.text },
+              ["TreesitterContext"]       = { bg = mocha.mantle }, -- treesitter-context
+              ["UfoFoldedEllipsis"]       = { bg = mocha.none, fg = mocha.surface2 }, -- ufo
             }
           end,
         },
+        -- https://github.com/catppuccin/nvim/tree/main/lua/catppuccin/groups/integrations
         integrations = {
           barbar = true,
           cmp = true,
+          dap = true,
+          dap_ui = true,
+          grug_far = true,
           mason = true,
           native_lsp = {
             enabled = true,
@@ -52,8 +58,9 @@ return {
           neotree = true,
           telescope = {
             enabled = true,
-         },
+          },
           treesitter = true,
+          ufo = true,
           which_key = true,
         },
       })

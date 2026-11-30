@@ -21,11 +21,10 @@ export PATH="/Applications/Postgres.app/Contents/Versions/17/bin:$PATH"
 eval "$(rbenv init - zsh)"
 
 # Rust
-source "$HOME/.cargo/env"
+export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 
 # Q
-export QHOME="$HOME/.q"
-export PATH="$QHOME/m64:$PATH"
+export PATH="/Users/zesty/.q/bin:$PATH"
 
 # Go
 export GOPATH="$HOME/.go"

@@ -37,8 +37,8 @@ return {
     "neovim/nvim-lspconfig",
     event = "VeryLazy",
     dependencies = {
-      "williamboman/mason.nvim",
-      "williamboman/mason-lspconfig.nvim",
+      "mason-org/mason.nvim",
+      "mason-org/mason-lspconfig.nvim",
       "hrsh7th/cmp-nvim-lsp",
       "folke/neodev.nvim",
     },
@@ -92,7 +92,12 @@ return {
         bashls = {
           filetypes = { "sh", "zsh" },
         },
-        cssls = {},
+        biome = {},
+        cssls = {
+          css = {
+            lint = { unknownAtRules = "ignore" },
+          }
+        },
         eslint = {
           filetypes = { "javascript", "typescript", "vue" },
         },
@@ -100,6 +105,7 @@ return {
         jsonls = {},
         lua_ls = {
           Lua = {
+            diagnostics = { globals = { "vim" } },
             workspace = { checkThirdParty = "Disable" },
             telemetry = { enable = false },
           },
@@ -111,8 +117,7 @@ return {
           suggestions = false,
           filetypes = { "css", "eruby", "html", "postcss", "vue" },
         },
-        terraformls = {},
-        volar = {
+        vue_ls = {
           filetypes = { "vue" },
         },
         yamlls = {},
@@ -120,32 +125,51 @@ return {
 
       require("neodev").setup()
 
-      -- mason must be setup first
-      require("mason").setup()
-
-      vim.keymap.set("n", "<Leader>mm", function() vim.cmd("Mason") end, { desc = "Mason" })
-
       -- nvim-cmp supports additional completion capabilities, so broadcast that to servers
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
+
+      -- configure lsp servers
+      for server_name, server_config in pairs(servers) do
+        -- for migrated servers, set configuration using vim.lsp.config
+        local opts = {
+          capabilities = capabilities,
+          on_attach = on_attach,
+          settings = server_config,
+        }
+        if server_config.filetypes then
+          opts.filetypes = server_config.filetypes
+        end
+        vim.lsp.config(server_name, opts)
+      end
+
+      -- point pyright at a project-local uv/venv interpreter when one exists
+      vim.lsp.config("pyright", {
+        before_init = function(_, config)
+          local root = config.root_dir or vim.fn.getcwd()
+          local venv_python = vim.fs.joinpath(root, ".venv", "bin", "python")
+          if vim.uv.fs_stat(venv_python) then
+            config.settings = config.settings or {}
+            config.settings.python = config.settings.python or {}
+            config.settings.python.pythonPath = venv_python
+          end
+        end,
+      })
+
+      require("mason").setup({
+        ui = {
+          backdrop = 100,
+        },
+      })
+
+      vim.keymap.set("n", "<Leader>mm", function() vim.cmd("Mason") end, { desc = "Mason" })
 
       -- ensure the servers above are installed
       local mason_lspconfig = require("mason-lspconfig")
 
       mason_lspconfig.setup({
         ensure_installed = vim.tbl_keys(servers),
-      })
-
-      mason_lspconfig.setup_handlers({
-        function(server_name)
-          local server_settings = servers[server_name] or {}
-          require("lspconfig")[server_name].setup({
-            capabilities = capabilities,
-            on_attach = on_attach,
-            settings = server_settings,
-            filetypes = server_settings.filetypes,
-          })
-        end
+        automatic_enable = { exclude = {} },
       })
     end,
   }

@@ -108,6 +108,3 @@ vim.filetype.add({
     q = "q"
   },
 })
-
--- providers
-vim.g.python3_host_prog = os.getenv("HOME") .. "/.local/share/nvim/.venv/bin/python"

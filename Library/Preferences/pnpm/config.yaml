@@ -1,0 +1,5 @@
+# https://pnpm.io/settings
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
