@@ -1,8 +1,0 @@
-# https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
-
-# by default, hidden files are not searched, and .gitignore is respected
-
-# also ignore these which are too common to put in every project-specific .rgignore
---glob=!*-lock.yaml
---glob=!*.lock
---glob=!.keep

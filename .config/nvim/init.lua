@@ -8,8 +8,11 @@ vim.g.mapleader = ","
 vim.g.maplocalleader = ","
 vim.opt.termguicolors = true
 
--- sfw
-vim.env.PATH = vim.fn.expand("~/.local/share/nvim/sfw-shims") .. ":" .. vim.env.PATH
+-- disable unused legacy remote providers
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_node_provider = 0
 
 -- lazy
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -28,6 +31,9 @@ require("lazy").setup("zesty.plugins", {
   change_detection = {
     enabled = true,
     notify = false,
+  },
+  rocks = {
+    enabled = false,
   },
   ui = {
     backdrop = 100,

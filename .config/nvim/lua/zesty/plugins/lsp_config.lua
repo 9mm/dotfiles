@@ -79,10 +79,6 @@ return {
         lsp_map("n", "<Leader>ds", require("telescope.builtin").lsp_document_symbols, "Document symbols")
         lsp_map("n", "<Leader>ws", require("telescope.builtin").lsp_dynamic_workspace_symbols, "Workspace symbols")
         lsp_map("n", "<Leader>fl", function() vim.lsp.buf.format({ async = true }) end, "Format: LSP")
-
-        if client.name == "eslint" then
-          lsp_map("n", "<Leader>fs", function() vim.cmd("EslintFixAll") end, "Format: ESLint")
-        end
       end
 
       -- https://github.com/williamboman/mason-lspconfig.nvim#available-lsp-servers
@@ -98,9 +94,6 @@ return {
             lint = { unknownAtRules = "ignore" },
           }
         },
-        eslint = {
-          filetypes = { "javascript", "typescript", "vue" },
-        },
         html = {},
         jsonls = {},
         lua_ls = {
@@ -110,15 +103,11 @@ return {
             telemetry = { enable = false },
           },
         },
-        psalm = {}, -- php :(
         pyright = {},
         solargraph = {},
         tailwindcss = {
           suggestions = false,
           filetypes = { "css", "eruby", "html", "postcss", "vue" },
-        },
-        vue_ls = {
-          filetypes = { "vue" },
         },
         yamlls = {},
       }
