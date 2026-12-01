@@ -67,6 +67,14 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.env.plist"
 
 Open a fresh iTerm2 tab so everything below runs on the clean `PATH`.
 
+### Socket Firewall (sfw)
+
+```bash
+curl -fsSL -o ~/.local/bin/sfw https://github.com/SocketDev/sfw-free/releases/latest/download/sfw-free-macos-arm64
+chmod +x ~/.local/bin/sfw
+xattr -dr com.apple.quarantine ~/.local/bin/sfw
+```
+
 ### Rust
 
 ```bash
@@ -94,20 +102,23 @@ dart --disable-analytics
 ### Android SDK (no Android Studio)
 
 ```bash
+# bootstrap once with the cask, then remove it once $ANDROID_HOME is self-contained
 brew install --cask android-commandlinetools
 mkdir -p "$ANDROID_HOME"
-yes | sdkmanager --sdk_root="$ANDROID_HOME" "cmdline-tools;latest" "platform-tools" "platforms;android-36" "build-tools;36.1.0" "emulator"
-yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses
+android --no-metrics --sdk="$ANDROID_HOME" sdk install cmdline-tools platform-tools emulator platforms/android-36 build-tools/36.1.0
+brew uninstall --cask android-commandlinetools
+
+android --no-metrics emulator create medium_phone
 flutter config --android-sdk "$ANDROID_HOME"
+flutter doctor --android-licenses
 flutter doctor
 ```
 
-### Socket Firewall (sfw)
+### OrbStack
 
 ```bash
-curl -fsSL -o ~/.local/bin/sfw https://github.com/SocketDev/sfw-free/releases/latest/download/sfw-free-macos-arm64
-chmod +x ~/.local/bin/sfw
-xattr -dr com.apple.quarantine ~/.local/bin/sfw
+# hide ~/OrbStack volume from Finder and sidebar
+orb config set mount_hide_shared true
 ```
 
 ### Neovide from source
