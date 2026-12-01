@@ -1,0 +1,4 @@
+# https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
+--glob=!*-lock.yaml
+--glob=!*.lock
+--glob=!.keep

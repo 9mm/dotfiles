@@ -47,7 +47,7 @@ for f in .hushlogin .zshenv .zprofile .zshrc .npmrc; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in zsh neovide mise nvim git lazygit pnpm uv; do
+for d in zsh neovide mise nvim git lazygit pnpm uv ripgrep; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 

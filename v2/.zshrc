@@ -18,6 +18,8 @@ WORDCHARS="*?[]~&;!$%^<>"
 HISTSIZE=100000
 SAVEHIST=100000
 
+source "$XDG_CONFIG_HOME/zsh/aliases.zsh"
+
 # Tools
 eval "$(mise activate zsh)"
 eval "$(zoxide init --cmd j zsh)"
