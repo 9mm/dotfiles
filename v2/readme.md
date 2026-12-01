@@ -1,5 +1,51 @@
 ## 9mm .dotfiles
 
+### Neovim + Neovide
+
+<img src="screenshots/home.png" width="100%" alt="Neovim + Neovide">
+
+<div>
+  <img src="screenshots/mode-n.png" width="49%" alt="lualine.nvim">
+  <img src="screenshots/mode-i.png" width="49%" alt="lualine.nvim">
+  <!-- <img src="screenshots/mode-r.png" width="49%" alt="lualine.nvim"> -->
+</div>
+<div>
+  <img src="screenshots/ls.png" width="49%" alt="lazy.nvim">
+  <img src="screenshots/mm.png" width="49%" alt="mason.nvim">
+</div>
+<div>
+  <img src="screenshots/cmp.png" width="49%" alt="LSP + nvim-cmp">
+  <img src="screenshots/undo.png" width="49%" alt="undotree">
+</div>
+<div>
+  <img src="screenshots/cp.png" width="49%" alt="ccc.nvim">
+  <img src="screenshots/fe.png" width="49%" alt="mini.files">
+</div>
+<div>
+  <img src="screenshots/iterm.png" width="49%" alt="vim-floaterm + oh-my-zsh">
+  <img src="screenshots/iterm2.png" width="49%" alt="vim-floaterm + oh-my-zsh">
+</div>
+<div>
+  <img src="screenshots/lspc.png" width="49%" alt="lsp-config">
+  <img src="screenshots/lz.png" width="49%" alt="vim-floaterm + lazygit">
+</div>
+<div>
+  <img src="screenshots/lz2.png" width="49%" alt="vim-floaterm + lazygit">
+  <img src="screenshots/gg.png" width="49%" alt="telescope.nvim">
+</div>
+<div>
+  <img src="screenshots/q.png" width="49%" alt="telescope.nvim">
+  <img src="screenshots/telescope.png" width="49%" alt="telescope.nvim">
+</div>
+<div>
+  <img src="screenshots/ts.png" width="49%" alt="treesitter playground">
+  <img src="screenshots/cmp2.png" width="49%" alt="LSP + nvim-cmp">
+</div>
+<div>
+  <img src="screenshots/wk.png" width="49%" alt="which-key.nvim">
+  <img src="screenshots/car.png" width="49%" alt="cellular-automaton.nvim">
+</div>
+
 ### Basic Setup
 
 In System Settings: enable FileVault, enable Firewall, and remap `Caps Lock` to `Control`.
