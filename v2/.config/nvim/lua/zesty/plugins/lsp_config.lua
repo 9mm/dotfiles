@@ -109,9 +109,6 @@ return {
           suggestions = false,
           filetypes = { "css", "eruby", "html", "postcss", "vue" },
         },
-        vue_ls = {
-          filetypes = { "vue" },
-        },
         yamlls = {},
       }
 

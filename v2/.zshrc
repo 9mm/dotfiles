@@ -22,6 +22,7 @@ plugins=(zsh-autosuggestions)
 source "$ZSH/oh-my-zsh.sh"
 
 # Interactive shell behavior
+setopt CHASE_LINKS
 export WORDCHARS="*?[]~&;!$%^<>"
 export HISTSIZE=100000
 export SAVEHIST=100000
