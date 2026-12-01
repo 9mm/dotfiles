@@ -1,0 +1,4 @@
+# https://pnpm.io/settings
+# pnpm v11+ defaults: lifecycle scripts blocked, blockExoticSubdeps=true, minimumReleaseAgeStrict=true
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade

@@ -20,3 +20,5 @@ gui:
       - blue
     selectedRangeBgColor:
       - blue
+    authorColors:
+      'Travis': '#89dceb'

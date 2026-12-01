@@ -43,11 +43,11 @@ Sign into GitHub Desktop and clone this repo to `~/Code/dotfiles`, then symlink:
 ```bash
 mkdir -p ~/.config ~/.local/bin ~/.cache/zsh ~/Library/LaunchAgents
 
-for f in .hushlogin .zshenv .zprofile .zshrc; do
+for f in .hushlogin .zshenv .zprofile .zshrc .npmrc; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in zsh neovide mise nvim git lazygit; do
+for d in zsh neovide mise nvim git lazygit pnpm uv; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 
@@ -82,6 +82,14 @@ rustup update
 ```bash
 # installs node, pnpm, ruby, uv from ~/.config/mise/config.toml
 mise install
+```
+
+### Socket Firewall (sfw)
+
+```bash
+curl -fsSL -o ~/.local/bin/sfw https://github.com/SocketDev/sfw-free/releases/latest/download/sfw-free-macos-arm64
+chmod +x ~/.local/bin/sfw
+xattr -dr com.apple.quarantine ~/.local/bin/sfw
 ```
 
 ### Neovide from source
