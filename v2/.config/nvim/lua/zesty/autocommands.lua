@@ -14,8 +14,10 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 vim.api.nvim_create_autocmd("BufWrite", {
   pattern = { "*" },
   callback = function()
-    vim.cmd("%s/\\r//ge")
-    vim.opt.fileformat = "unix"
+    if vim.bo.modifiable then
+      vim.cmd("%s/\\r//ge")
+      vim.opt.fileformat = "unix"
+    end
   end,
 })
 

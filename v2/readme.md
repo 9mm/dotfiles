@@ -26,7 +26,7 @@ eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 brew analytics off
 
 # core CLIs only (no node, pnpm, python, ruby, rustup, or version managers)
-brew install git git-lfs mise neovim tree-sitter-cli ripgrep fzf fd jq zoxide lazygit tmux curl wget make cmake diff-so-fancy htop nono
+brew install git git-lfs mise neovim tree-sitter-cli ripgrep fzf fd jq zoxide lazygit tmux curl wget make cmake diff-so-fancy htop nono rlwrap
 ```
 
 ### Oh-My-ZSH
@@ -97,7 +97,7 @@ dart --disable-analytics
 # bootstrap once with the cask, then remove it once $ANDROID_HOME is self-contained
 brew install --cask android-commandlinetools
 mkdir -p "$ANDROID_HOME"
-android --no-metrics --sdk="$ANDROID_HOME" sdk install cmdline-tools platform-tools emulator platforms/android-36 build-tools/36.1.0
+android --no-metrics --sdk="$ANDROID_HOME" sdk install cmdline-tools/latest platform-tools emulator platforms/android-36 build-tools/36.1.0
 brew uninstall --cask android-commandlinetools
 
 android --no-metrics emulator create medium_phone

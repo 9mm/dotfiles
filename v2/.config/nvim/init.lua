@@ -32,6 +32,9 @@ require("lazy").setup("zesty.plugins", {
     enabled = true,
     notify = false,
   },
+  rocks = {
+    enabled = false,
+  },
   ui = {
     backdrop = 100,
   },
