@@ -26,7 +26,7 @@ eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 brew analytics off
 
 # core CLIs only (no node, pnpm, python, ruby, rustup, or version managers)
-brew install git git-lfs mise neovim ripgrep fzf fd jq zoxide lazygit tmux curl wget make cmake diff-so-fancy htop nono
+brew install git git-lfs mise neovim tree-sitter-cli ripgrep fzf fd jq zoxide lazygit tmux curl wget make cmake diff-so-fancy htop nono
 ```
 
 ### Oh-My-ZSH
@@ -47,7 +47,7 @@ for f in .hushlogin .zshenv .zprofile .zshrc; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in zsh neovide; do
+for d in zsh neovide mise nvim; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 
@@ -67,12 +67,21 @@ Open a fresh iTerm2 tab so everything below runs on the clean `PATH`.
 ```bash
 # --no-modify-path keeps rustup out of shell dotfiles
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+rustup component add rust-analyzer
+rustup toolchain install nightly --allow-downgrade
 ```
 
 To update:
 
 ```bash
 rustup update
+```
+
+### Runtimes (mise)
+
+```bash
+# installs node, pnpm, ruby, uv from ~/.config/mise/config.toml
+mise install
 ```
 
 ### Neovide from source
