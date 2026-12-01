@@ -1,0 +1,22 @@
+# https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md#default
+
+commandLogSize: 6
+git:
+  log:
+    showGraph: when-maximised
+    showWholeGraph: false
+  diffRenderers:
+    - colorArg: always
+      command: diff-so-fancy
+gui:
+  showFileTree: false
+  language: en
+  timeFormat: Jan 2
+  shortTimeFormat: 3:04 PM
+  theme:
+    inactiveBorderColor:
+      - black
+    selectedLineBgColor:
+      - blue
+    selectedRangeBgColor:
+      - blue

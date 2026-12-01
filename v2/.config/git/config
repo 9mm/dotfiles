@@ -1,0 +1,47 @@
+[alias]
+  lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+
+[color "diff"]
+  meta = 11
+  frag = magenta bold
+  func = 146 bold
+  commit = yellow bold
+  old = red bold
+  new = green bold
+  whitespace = red reverse
+
+[color "diff-highlight"]
+  oldNormal = red bold
+  oldHighlight = red bold 52
+  newNormal = green bold
+  newHighlight = green bold 22
+
+[core]
+  pager = diff-so-fancy | less --tabs=4 -RFX
+
+[diff]
+  algorithm = histogram
+
+[fetch]
+  prune = true
+
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+
+[init]
+  defaultBranch = master
+
+[interactive]
+  diffFilter = diff-so-fancy --patch
+
+[merge]
+  conflictstyle = zdiff3
+
+[pull]
+  rebase = true
+
+[includeIf "gitdir:~/Code/"]
+  path = code
