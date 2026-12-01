@@ -6,8 +6,8 @@ fpath=("$HOME/.orbstack/shell/completions/zsh"(N) $fpath)
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump-${HOST}-${ZSH_VERSION}"
-zstyle ':omz:update' mode auto
-zstyle ':omz:update' frequency 14
+zstyle ':omz:update' mode reminder
+zstyle ':omz:update' frequency 30
 plugins=(zsh-autosuggestions)
 
 source "$ZSH/oh-my-zsh.sh"

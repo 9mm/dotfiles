@@ -41,15 +41,17 @@ git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/
 Sign into GitHub Desktop and clone this repo to `~/Code/dotfiles`, then symlink:
 
 ```bash
-mkdir -p ~/.config ~/.local/bin ~/.cache/zsh ~/Library/LaunchAgents
+mkdir -p ~/.config ~/.local/bin ~/.cache/zsh ~/.bundle ~/Library/LaunchAgents
 
-for f in .hushlogin .zshenv .zprofile .zshrc .npmrc; do
+for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in zsh neovide mise nvim git lazygit pnpm uv ripgrep; do
+for d in zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
+
+ln -sfn "$HOME/Code/dotfiles/.bundle/config" "$HOME/.bundle/config"
 
 for s in n build-neovide; do
   ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
