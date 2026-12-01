@@ -1,4 +1,6 @@
 [tools]
+flutter = "latest"
+java = "temurin-21"
 node = "lts"
 pnpm = "latest"
 ruby = "latest"
