@@ -85,8 +85,21 @@ rustup update
 ### Runtimes (mise)
 
 ```bash
-# installs node, pnpm, ruby, uv from ~/.config/mise/config.toml
+# installs node, pnpm, ruby, uv, java, flutter from ~/.config/mise/config.toml
 mise install
+flutter --disable-analytics
+dart --disable-analytics
+```
+
+### Android SDK (no Android Studio)
+
+```bash
+brew install --cask android-commandlinetools
+mkdir -p "$ANDROID_HOME"
+yes | sdkmanager --sdk_root="$ANDROID_HOME" "cmdline-tools;latest" "platform-tools" "platforms;android-36" "build-tools;36.1.0" "emulator"
+yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses
+flutter config --android-sdk "$ANDROID_HOME"
+flutter doctor
 ```
 
 ### Socket Firewall (sfw)
