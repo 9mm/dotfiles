@@ -41,7 +41,7 @@ git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/
 Sign into GitHub Desktop and clone this repo to `~/Code/dotfiles`, then symlink:
 
 ```bash
-mkdir -p ~/.config ~/.local/bin ~/Library/LaunchAgents
+mkdir -p ~/.config ~/.local/bin ~/.cache/zsh ~/Library/LaunchAgents
 
 for f in .hushlogin .zshenv .zprofile .zshrc; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"

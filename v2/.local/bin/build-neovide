@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo="$HOME/Code/neovide"
 target="aarch64-apple-darwin"
-custom_icon="${XDG_CONFIG_HOME:-$HOME/.config}/neovide/Neovide.icns"
+custom_icon="$XDG_CONFIG_HOME/neovide/Neovide.icns"
 bundle="$repo/target/$target/release/bundle/osx/Neovide.app"
 dest="/Applications/Neovide.app"
 
@@ -17,9 +17,7 @@ rm -rf "$bundle"
 GENERATE_BUNDLE_APP=true GENERATE_DMG=false ./macos-builder/run "$target"
 
 # Inject custom icon into built bundle only (keeps ~/Code/neovide git-clean)
-if [[ -f "$custom_icon" ]]; then
-  cp -f "$custom_icon" "$bundle/Contents/Resources/Neovide.icns"
-fi
+cp -f "$custom_icon" "$bundle/Contents/Resources/Neovide.icns"
 
 # Ad-hoc sign, install into standard /Applications, and refresh icon registration
 codesign --force --deep --sign - "$bundle"
