@@ -1,0 +1,13 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+neovide="/Applications/Neovide.app/Contents/MacOS/neovide"
+
+if (( $# == 0 )); then
+  target_dir=$([[ "$PWD" == "$HOME" ]] && print -r -- "$HOME/Desktop" || print -r -- "$PWD")
+  exec "$neovide" --fork --chdir "$target_dir"
+elif (( $# == 1 )) && [[ -d "$1" ]]; then
+  exec "$neovide" --fork --chdir "${1:A}"
+else
+  exec "$neovide" --fork --chdir "$PWD" "$@"
+fi

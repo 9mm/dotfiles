@@ -1,0 +1,6 @@
+frame = "buttonless"
+title-hidden = true
+vsync = false
+fork = false
+chdir = "~/Desktop"
+icon = "~/.config/neovide/Neovide.icns"

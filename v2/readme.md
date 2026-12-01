@@ -1,0 +1,86 @@
+## 9mm .dotfiles
+
+### Basic Setup
+
+In System Settings: enable FileVault, enable Firewall, and remap `Caps Lock` to `Control`.
+
+```bash
+# fast key repeat
+defaults write NSGlobalDomain KeyRepeat -int 1
+defaults write NSGlobalDomain InitialKeyRepeat -int 15
+
+# touch id for sudo
+sed "s/^#auth/auth/" /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local
+
+# wait for installer to finish before installing homebrew
+xcode-select --install
+```
+
+Install core apps: 1Password (enable SSH Agent in `Settings > Developer`), Little Snitch, iTerm2, GitHub Desktop, OrbStack, Postgres.app.
+
+### Homebrew
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+brew analytics off
+
+# core CLIs only (no node, pnpm, python, ruby, rustup, or version managers)
+brew install git git-lfs mise neovim ripgrep fzf fd jq zoxide lazygit tmux curl wget make cmake diff-so-fancy htop nono
+```
+
+### Oh-My-ZSH
+
+```bash
+RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
+```
+
+### Dotfiles & ZSH
+
+Sign into GitHub Desktop and clone this repo to `~/Code/dotfiles`, then symlink:
+
+```bash
+mkdir -p ~/.config ~/.local/bin ~/Library/LaunchAgents
+
+for f in .hushlogin .zshenv .zprofile .zshrc; do
+  ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
+done
+
+for d in zsh neovide; do
+  ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
+done
+
+for s in n build-neovide; do
+  ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
+done
+
+# gui app env vars
+ln -sfn "$HOME/Code/dotfiles/Library/LaunchAgents/local.env.plist" "$HOME/Library/LaunchAgents/local.env.plist"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.env.plist"
+```
+
+Open a fresh iTerm2 tab so everything below runs on the clean `PATH`.
+
+### Rust
+
+```bash
+# --no-modify-path keeps rustup out of shell dotfiles
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+```
+
+To update:
+
+```bash
+rustup update
+```
+
+### Neovide from source
+
+Clone `https://github.com/neovide/neovide` to `~/Code/neovide`, then build and install `/Applications/Neovide.app` (bakes `~/.config/neovide/Neovide.icns` into the bundle):
+
+```bash
+build-neovide
+```
+
+Launch with `n` (configured via `~/.config/neovide/config.toml`).
