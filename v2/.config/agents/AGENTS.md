@@ -14,3 +14,8 @@
 - Never commit unless asked.
 - Never run `rm` or `rmdir` with variables, interpolation, or globs.
 - Never use mdash, middot or any other AI prose slop nonsense.
+
+# Tooling
+
+- In T3, call `send_to_user` for any reply, link, or question the user must read before a turn or background task finishes.
+- Manage MCP servers via T3 Code's `t3_mcp_server_update` (never per-provider configs); wrap OAuth HTTP MCPs with `mcp-remote` so Antigravity shares auth.

@@ -67,14 +67,6 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.env.plist"
 
 Open a fresh iTerm2 tab so everything below runs on the clean `PATH`.
 
-### Socket Firewall (sfw)
-
-```bash
-curl -fsSL -o ~/.local/bin/sfw https://github.com/SocketDev/sfw-free/releases/latest/download/sfw-free-macos-arm64
-chmod +x ~/.local/bin/sfw
-xattr -dr com.apple.quarantine ~/.local/bin/sfw
-```
-
 ### Rust
 
 ```bash
@@ -90,10 +82,10 @@ To update:
 rustup update
 ```
 
-### Runtimes (mise)
+### Runtimes & Global Tools (mise)
 
 ```bash
-# installs node, pnpm, ruby, uv, java, flutter from ~/.config/mise/config.toml
+# installs runtimes and global CLIs (sfw, mcp-remote, etc.) from ~/.config/mise/config.toml
 mise install
 flutter --disable-analytics
 dart --disable-analytics

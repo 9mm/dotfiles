@@ -1,3 +1,6 @@
+[settings]
+minimum_release_age = "3d"
+
 [tools]
 flutter = "latest"
 java = "temurin-21"
@@ -5,3 +8,5 @@ node = "lts"
 pnpm = "latest"
 ruby = "latest"
 uv = "latest"
+"github:SocketDev/sfw-free" = { version = "latest", bin = "sfw" }
+"npm:mcp-remote" = "latest"
