@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "name": "t3-base",
+    "version": "1.0.0",
+    "description": "Shared filesystem-only Seatbelt base for T3 Code agents (workspace and repo groups added by _run)"
+  },
+  "extends": "default",
+  "groups": {
+    "include": [
+      "mise_manager",
+      "node_runtime",
+      "rust_runtime",
+      "user_caches_macos"
+    ]
+  },
+  "filesystem": {
+    "read": [
+      "$XDG_CONFIG_HOME/git",
+      "$XDG_CONFIG_HOME/pnpm",
+      "$XDG_CONFIG_HOME/uv",
+      "$XDG_CONFIG_HOME/ripgrep",
+      "$HOME/.t3/userdata/attachments",
+      "$HOME/.paper",
+      "$HOME/Library/Android/sdk"
+    ],
+    "read_file": [
+      "$HOME/.gitconfig",
+      "$HOME/.npmrc",
+      "$HOME/.gemrc",
+      "$HOME/.bundle/config",
+      "$HOME/.ssh/config",
+      "$HOME/.ssh/known_hosts",
+      "$XDG_CONFIG_HOME/settings",
+      "$XDG_CONFIG_HOME/tool_state"
+    ],
+    "bypass_protection": [
+      "$HOME/.npmrc",
+      "$HOME/.ssh/config",
+      "$HOME/.ssh/known_hosts",
+      "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    ],
+    "allow": [
+      "$HOME/.mcp-auth",
+      "$XDG_STATE_HOME/mise",
+      "$XDG_DATA_HOME/mise/installs/flutter/*/bin/cache",
+      "$XDG_DATA_HOME/pnpm/store",
+      "$XDG_DATA_HOME/pnpm/package-manager-store",
+      "$HOME/.npm",
+      "$HOME/.cargo/registry",
+      "$HOME/.gradle",
+      "$HOME/.pub-cache",
+      "$HOME/.dart-tool",
+      "$HOME/.dartServer",
+      "$HOME/.android",
+      "$HOME/.swiftpm",
+      "$XDG_CONFIG_HOME/swiftpm",
+      "$HOME/Library/org.swift.swiftpm",
+      "$HOME/Library/Developer/Xcode/DerivedData",
+      "$HOME/Library/Developer/CoreSimulator"
+    ],
+    "allow_file": [
+      "$HOME/.cargo/.global-cache",
+      "$HOME/.cargo/.package-cache",
+      "$HOME/.cargo/.package-cache-mutate"
+    ],
+    "unix_socket": [
+      "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    ]
+  }
+}

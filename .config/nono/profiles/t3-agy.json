@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "name": "t3-agy",
+    "version": "1.0.0",
+    "description": "Antigravity ACP sandbox for T3 Code (extends t3-base)"
+  },
+  "extends": "t3-base",
+  "filesystem": {
+    "read": [
+      "$HOME/.gemini",
+      "$HOME/.t3/tools/antigravity-acp"
+    ],
+    "read_file": [
+      "$HOME/.gemini/GEMINI.md"
+    ]
+  }
+}

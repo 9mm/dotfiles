@@ -1,0 +1,96 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+setopt extendedglob
+
+# Shared filesystem-only nono launcher for T3 Code agent wrappers.
+# Usage: _run [nono flags...] -- <command> [args...]
+
+self_dir="${0:A:h}"
+
+typeset -a nono_args=(--silent)
+while (( $# > 0 )); do
+  [[ "$1" == "--" ]] && { shift; break }
+  nono_args+=("$1")
+  shift
+done
+
+if (( $# == 0 )); then
+  print -u2 "nono/bin/_run: missing target command after --"
+  exit 1
+fi
+
+cmd="$1"
+shift
+if [[ "$cmd" != */* ]]; then
+  resolved=""
+  for candidate in ${(f)"$(whence -ap "$cmd" 2>/dev/null || true)"}; do
+    [[ "${candidate:A:h}" == "$self_dir" ]] && continue
+    resolved="$candidate"
+    break
+  done
+  cmd="$resolved"
+fi
+
+if [[ -z "$cmd" || ! -x "$cmd" ]]; then
+  print -u2 "nono/bin/_run: target executable not found: ${cmd:-<empty>}"
+  exit 1
+fi
+
+# Grant CWD only when it is a workspace (never /, $HOME, or overlapping nono's state root)
+cwd="${PWD:A}"
+home="${HOME:A}"
+nono_state="${${XDG_STATE_HOME:-$HOME/.local/state}:A}/nono"
+if [[ "$cwd" != "/" \
+   && "$home" != "$cwd" && "$home" != "$cwd"/* \
+   && "$nono_state" != "$cwd" && "$nono_state" != "$cwd"/* && "$cwd" != "$nono_state"/* ]]; then
+  nono_args+=(--allow "$cwd")
+fi
+
+# Resolve git repo root (handles normal checkouts and git worktrees)
+repo_root=""
+if git_common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"; then
+  if [[ "$git_common" != "$cwd" && "$git_common" != "$cwd"/* ]]; then
+    nono_args+=(--allow "$git_common")
+  fi
+  [[ "$git_common:t" == ".git" ]] && repo_root="${git_common:h}"
+fi
+current_key="${repo_root:-$cwd}"
+
+# Expand machine-local repo groups (~/.config/nono/groups)
+groups_file="${XDG_CONFIG_HOME:-$HOME/.config}/nono/groups"
+if [[ -f "$groups_file" ]]; then
+  while IFS= read -r raw_line || [[ -n "$raw_line" ]]; do
+    line="${raw_line%%\#*}"
+    line="${line##[[:space:]]##}"
+    line="${line%%[[:space:]]##}"
+    [[ -z "$line" ]] && continue
+
+    flag="--read"
+    if [[ "$line" == rw:* ]]; then
+      flag="--allow"
+      line="${line#rw:}"
+    fi
+
+    typeset -a resolved_dirs=()
+    matched=0
+    for token in ${=line}; do
+      case "$token" in
+        /*) dir="$token" ;;
+        ~/*) dir="$HOME/${token#~/}" ;;
+        *) dir="$HOME/Code/$token" ;;
+      esac
+      dir="${dir:A}"
+      [[ "$dir" == "$current_key" ]] && matched=1
+      resolved_dirs+=("$dir")
+    done
+
+    if (( matched )); then
+      for dir in "${resolved_dirs[@]}"; do
+        [[ "$dir" == "$cwd" || "$dir" == "$current_key" ]] && continue
+        [[ -d "$dir" ]] && nono_args+=("$flag" "$dir")
+      done
+    fi
+  done < "$groups_file"
+fi
+
+exec nono run "${nono_args[@]}" -- "$cmd" "$@"

@@ -1,0 +1,6 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+typeset -a args=(--profile t3-claude)
+[[ -d "${CLAUDE_CONFIG_DIR:-}" ]] && args+=(--allow "$CLAUDE_CONFIG_DIR")
+exec "${0:A:h}/_run" "${args[@]}" -- claude "$@"

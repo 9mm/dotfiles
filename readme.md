@@ -101,7 +101,7 @@ for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata; do
+for d in zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 

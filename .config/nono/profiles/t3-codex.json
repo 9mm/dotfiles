@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "name": "t3-codex",
+    "version": "1.0.0",
+    "description": "Codex CLI sandbox for T3 Code (extends t3-base)"
+  },
+  "extends": "t3-base",
+  "filesystem": {
+    "allow": [
+      "$HOME/.codex"
+    ],
+    "allow_file": [
+      "$HOME/Library/Keychains/login.keychain-db"
+    ],
+    "read_file": [
+      "$HOME/.codex/AGENTS.md"
+    ],
+    "bypass_protection": [
+      "$HOME/Library/Keychains/login.keychain-db"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Machine-local repo groups for nono-wrapped agents.
+# Copy to ~/.config/nono/groups (gitignored) and list related repos on one line.
+#
+# Bare names resolve under ~/Code/<name>; explicit paths (~ or /) also work.
+# Default: current repo ($PWD) is read+write, other repos on the same line are read-only.
+# Prefix a line with "rw:" to grant read+write across all repos on that line.
+#
+# Examples:
+# alpha beta gamma
+# rw: alpha gamma

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "name": "t3-claude",
+    "version": "1.0.0",
+    "description": "Claude Code sandbox for T3 Code (extends t3-base)"
+  },
+  "extends": "t3-base",
+  "filesystem": {
+    "allow": [
+      "$HOME/.claude"
+    ],
+    "allow_file": [
+      "$HOME/.claude.json",
+      "$HOME/.claude.json.backup",
+      "$HOME/Library/Keychains/login.keychain-db"
+    ],
+    "read_file": [
+      "$HOME/.claude/CLAUDE.md"
+    ],
+    "bypass_protection": [
+      "$HOME/Library/Keychains/login.keychain-db"
+    ]
+  }
+}

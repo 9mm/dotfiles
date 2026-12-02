@@ -1,0 +1,6 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+typeset -a args=(--profile t3-codex)
+[[ -d "${CODEX_HOME:-}" ]] && args+=(--allow "$CODEX_HOME")
+exec "${0:A:h}/_run" "${args[@]}" -- codex "$@"
