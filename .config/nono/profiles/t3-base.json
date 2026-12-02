@@ -20,8 +20,15 @@
       "$XDG_CONFIG_HOME/uv",
       "$XDG_CONFIG_HOME/ripgrep",
       "$HOME/.t3/userdata/attachments",
+      "$HOME/.t3/userdata/device/bin",
+      "$HOME/.t3/userdata/device/hosts",
+      "$HOME/.t3/userdata/device/targets",
+      "$HOME/.t3/tools/agent-device",
       "$HOME/.paper",
-      "$HOME/Library/Android/sdk"
+      "$HOME/Library/Android/sdk",
+      "$HOME/Library/Developer/CoreDevice",
+      "$HOME/Library/Developer/DVTDownloads",
+      "$HOME/Library/Developer/Xcode"
     ],
     "read_file": [
       "$HOME/.gitconfig",
