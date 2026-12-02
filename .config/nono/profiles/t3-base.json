@@ -48,6 +48,7 @@
       "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
     ],
     "allow": [
+      "$HOME/Desktop",
       "$HOME/.mcp-auth",
       "$XDG_STATE_HOME/mise",
       "$XDG_DATA_HOME/mise/installs/flutter/*/bin/cache",
