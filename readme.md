@@ -79,7 +79,7 @@ Install core apps: 1Password (enable SSH Agent in `Settings > Developer`), Littl
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 brew analytics off
 
-# core CLIs only (no node, pnpm, python, ruby, rustup, or version managers)
+# core OS/native CLIs only (language runtimes and ecosystem CLIs live in mise)
 brew install git git-lfs mise neovim tree-sitter-cli ripgrep fzf fd jq zoxide lazygit tmux curl wget make cmake diff-so-fancy htop nono rlwrap
 ```
 
@@ -101,7 +101,7 @@ for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp; do
+for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 
@@ -126,6 +126,7 @@ Open a fresh iTerm2 tab so everything below runs on the clean `PATH`.
 ```bash
 # --no-modify-path keeps rustup out of shell dotfiles
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+source "$XDG_CONFIG_HOME/zsh/path.zsh"
 rustup component add rust-analyzer
 rustup toolchain install nightly --allow-downgrade
 ```
@@ -139,8 +140,9 @@ rustup update
 ### Runtimes & Global Tools (mise)
 
 ```bash
-# installs runtimes and global CLIs (sfw, mcp-remote, etc.) from ~/.config/mise/config.toml
+# installs language runtimes and ecosystem CLIs (sfw, mcp-remote, yt-dlp, etc.) from ~/.config/mise/config.toml
 mise install
+eval "$(mise hook-env -s zsh)"
 flutter --disable-analytics
 dart --disable-analytics
 ```
@@ -154,11 +156,21 @@ mkdir -p "$ANDROID_HOME"
 android --no-metrics --sdk="$ANDROID_HOME" sdk install cmdline-tools/latest platform-tools emulator platforms/android-36 build-tools/36.1.0
 brew uninstall --cask android-commandlinetools
 
+source "$XDG_CONFIG_HOME/zsh/path.zsh"
 android --no-metrics emulator create medium_phone
 flutter config --android-sdk "$ANDROID_HOME"
 flutter doctor --android-licenses
 flutter doctor
 ```
+
+### Agent Sandbox (nono + T3 Code)
+
+```bash
+brew install --cask claude-code codex
+cp ~/.config/nono/groups.example ~/.config/nono/groups
+```
+
+Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 Code's sandboxed provider binaries at `~/.config/nono/bin/{agy,claude,codex}` (keep an unsandboxed provider for dotfiles/machine admin).
 
 ### OrbStack
 

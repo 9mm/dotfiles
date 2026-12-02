@@ -22,7 +22,7 @@ cp -f "$custom_icon" "$bundle/Contents/Resources/Neovide.icns"
 # Ad-hoc sign, install into standard /Applications, and refresh icon registration
 codesign --force --deep --sign - "$bundle"
 rm -rf "$dest"
-cp -R "$bundle" "$dest"
+cp -a "$bundle" "$dest"
 touch "$dest"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$dest"
 

@@ -1,3 +1,5 @@
+local format_sync_grp = vim.api.nvim_create_augroup("RustaceanFormat", { clear = true })
+
 return {
   {
     "mrcjkb/rustaceanvim",
@@ -45,7 +47,7 @@ return {
             lsp_map("n", "<Leader>ds", require("telescope.builtin").lsp_document_symbols, "Document symbols")
             lsp_map("n", "<Leader>ws", require("telescope.builtin").lsp_dynamic_workspace_symbols, "Workspace symbols")
 
-            local format_sync_grp = vim.api.nvim_create_augroup("RustaceanFormat", {})
+            vim.api.nvim_clear_autocmds({ group = format_sync_grp, buffer = bufnr })
             vim.api.nvim_create_autocmd("BufWritePre", {
               buffer = bufnr,
               callback = function() vim.lsp.buf.format() end,
@@ -85,7 +87,7 @@ return {
         function() require("crates").upgrade_all_crates() end,
         ft = "toml",
         mode = { "n" },
-        desc = "Rust rate upgrade all",
+        desc = "Rust crate upgrade all",
       },
       {
         "<Leader>rucl",

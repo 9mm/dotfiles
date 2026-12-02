@@ -14,6 +14,6 @@ alias cargo="sfw cargo"
 
 # DNS
 a()     { dig +short a "$1" }
-cname() { curl -s "https://crt.name/v1/search?apex=$1" }
+cname() { curl -fsS "https://crt.name/v1/search?apex=$1" }
 mx()    { dig +short mx "$1" }
 txt()   { dig +short txt "$1" }

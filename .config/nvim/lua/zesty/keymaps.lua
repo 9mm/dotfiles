@@ -20,8 +20,6 @@ end, { desc = "Change theme" })
 -- actions which center
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Page down" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Page up" })
-vim.keymap.set("n", "n", "nzz", { desc = "Next match" })
-vim.keymap.set("n", "N", "Nzz", { desc = "Previous match" })
 
 -- paste and indent
 vim.keymap.set("n", "<Leader>v", "i<C-r><C-o>+<Esc>l=`[`]$", { desc = "Paste block and indent" })
@@ -39,23 +37,24 @@ end, { desc = "Insert single character" })
 vim.keymap.set("x", "<Leader>P", '"_dP', { desc = "Put original" })
 
 -- find/replace word under cursor
--- vim.keymap.set("n", "<Leader>rn", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Rename word under cursor" })
 vim.keymap.set("n", "<Leader>rn", function()
   local current_word = vim.fn.expand("<cword>")
   vim.ui.input({
     prompt = "Rename " .. current_word .. ": ",
     default = current_word,
   }, function(new_name)
-    if new_name then
+    if new_name and new_name ~= "" then
       local escaped_word = vim.fn.escape(current_word, "\\/|&")
-      local substitute_cmd = ":%s/\\<" .. escaped_word .. "\\>/" .. new_name .. "/g"
-      vim.cmd(substitute_cmd)
+      local escaped_new = vim.fn.escape(new_name, "\\/&~")
+      vim.cmd(":%s/\\<" .. escaped_word .. "\\>/" .. escaped_new .. "/g")
     end
   end)
 end, { desc = "Rename word under cursor" })
 
 -- edit nvim config
-vim.keymap.set("n", "<Leader>ev", ":e ~/.config/nvim/init.lua<CR>", { desc = "Edit init.lua" })
+vim.keymap.set("n", "<Leader>ev", function()
+  vim.cmd.edit(vim.fn.stdpath("config") .. "/init.lua")
+end, { desc = "Edit init.lua" })
 
 -- show full path
 vim.keymap.set("n", "<Leader>sp", ":echo expand('%:p')<CR>", { desc = "Show path" })

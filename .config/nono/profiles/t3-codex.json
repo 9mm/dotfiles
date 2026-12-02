@@ -12,9 +12,6 @@
     "allow_file": [
       "$HOME/Library/Keychains/login.keychain-db"
     ],
-    "read_file": [
-      "$HOME/.codex/AGENTS.md"
-    ],
     "bypass_protection": [
       "$HOME/Library/Keychains/login.keychain-db"
     ]

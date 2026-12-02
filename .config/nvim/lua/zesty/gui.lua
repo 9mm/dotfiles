@@ -22,7 +22,10 @@ if vim.g.neovide then
   local function confirm_close_tab()
     if buffer_modified() then
       local choice = vim.fn.confirm("Save changes?", "&Yes\n&No\n&Cancel")
-      if choice == 2 then
+      if choice == 1 then
+        vim.cmd("write")
+        close_tab(false)
+      elseif choice == 2 then
         close_tab(true)
       end
     else
@@ -37,7 +40,6 @@ if vim.g.neovide then
   vim.g.neovide_padding_left   = 20
 
   -- display
-  -- vim.g.neovide_transparency = 0.98
   vim.g.neovide_refresh_rate_idle = 60
   vim.g.neovide_hide_mouse_when_typing = true
   vim.g.neovide_underline_stroke_scale = 1.2
@@ -65,7 +67,7 @@ if vim.g.neovide then
   vim.keymap.set({ "i", "n" }, "<D-[>", function() vim.cmd("BufferPrevious") end) -- previous tab
   vim.keymap.set({ "i", "n" }, "<D-]>", function() vim.cmd("BufferNext") end)     -- next tab
   vim.keymap.set("i", "<D-t>", "<C-o>:tabnew<CR><Esc>")                           -- new tab (insert)
-  vim.keymap.set("n", "<D-t>", ":tabnew<CR>")                                     -- new tab (insert)
+  vim.keymap.set("n", "<D-t>", ":tabnew<CR>")                                     -- new tab (normal)
   vim.keymap.set("i", "<D-s>", "<C-o>:w<CR>")                                     -- save (insert)
   vim.keymap.set("n", "<D-s>", ":w<CR>")                                          -- save (normal)
   vim.keymap.set("x", "<D-x>", '"+dm0i<Esc>`0')                                   -- cut (include insert hack to fix whichkey issue #518)

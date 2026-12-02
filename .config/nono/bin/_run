@@ -9,7 +9,10 @@ self_dir="${0:A:h}"
 
 typeset -a nono_args=(--silent)
 while (( $# > 0 )); do
-  [[ "$1" == "--" ]] && { shift; break }
+  if [[ "$1" == "--" ]]; then
+    shift
+    break
+  fi
   nono_args+=("$1")
   shift
 done
@@ -21,17 +24,17 @@ fi
 
 cmd="$1"
 shift
+resolved="$cmd"
 if [[ "$cmd" != */* ]]; then
   resolved=""
-  for candidate in ${(f)"$(whence -ap "$cmd" 2>/dev/null || true)"}; do
+  for candidate in ${(f)"$(whence -ap -- "$cmd")"}; do
     [[ "${candidate:A:h}" == "$self_dir" ]] && continue
     resolved="$candidate"
     break
   done
-  cmd="$resolved"
 fi
 
-if [[ -z "$cmd" || ! -x "$cmd" ]]; then
+if [[ ! -f "$resolved" || ! -x "$resolved" ]]; then
   print -u2 "nono/bin/_run: target executable not found: ${cmd:-<empty>}"
   exit 1
 fi
@@ -39,7 +42,7 @@ fi
 # Grant CWD only when it is a workspace (never /, $HOME, or overlapping nono's state root)
 cwd="${PWD:A}"
 home="${HOME:A}"
-nono_state="${${XDG_STATE_HOME:-$HOME/.local/state}:A}/nono"
+nono_state="${XDG_STATE_HOME:A}/nono"
 if [[ "$cwd" != "/" \
    && "$home" != "$cwd" && "$home" != "$cwd"/* \
    && "$nono_state" != "$cwd" && "$nono_state" != "$cwd"/* && "$cwd" != "$nono_state"/* ]]; then
@@ -49,16 +52,20 @@ fi
 # Resolve git repo root (handles normal checkouts and git worktrees)
 repo_root=""
 if git_common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"; then
+  git_common="${git_common:A}"
   if [[ "$git_common" != "$cwd" && "$git_common" != "$cwd"/* ]]; then
     nono_args+=(--allow "$git_common")
   fi
-  [[ "$git_common:t" == ".git" ]] && repo_root="${git_common:h}"
+  if [[ "$git_common:t" == ".git" ]]; then
+    repo_root="${git_common:h}"
+  fi
 fi
 current_key="${repo_root:-$cwd}"
 
 # Expand machine-local repo groups (~/.config/nono/groups)
-groups_file="${XDG_CONFIG_HOME:-$HOME/.config}/nono/groups"
+groups_file="${self_dir:h}/groups"
 if [[ -f "$groups_file" ]]; then
+  typeset -a resolved_dirs
   while IFS= read -r raw_line || [[ -n "$raw_line" ]]; do
     line="${raw_line%%\#*}"
     line="${line##[[:space:]]##}"
@@ -71,7 +78,7 @@ if [[ -f "$groups_file" ]]; then
       line="${line#rw:}"
     fi
 
-    typeset -a resolved_dirs=()
+    resolved_dirs=()
     matched=0
     for token in ${=line}; do
       case "$token" in
@@ -93,4 +100,4 @@ if [[ -f "$groups_file" ]]; then
   done < "$groups_file"
 fi
 
-exec nono run "${nono_args[@]}" -- "$cmd" "$@"
+exec nono run "${nono_args[@]}" -- "$resolved" "$@"

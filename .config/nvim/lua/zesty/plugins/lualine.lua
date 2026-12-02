@@ -123,7 +123,7 @@ return {
         lualine_c = {
           {
             function() return "" end,
-            color = { fg = colors.overlay3 },
+            color = { fg = colors.overlay2 },
           },
           "filename",
         },

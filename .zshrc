@@ -1,6 +1,10 @@
-# Completions (before oh-my-zsh runs compinit; Homebrew is already added by brew shellenv)
+# Completions (before oh-my-zsh runs compinit)
 typeset -U fpath
-fpath=("$HOME/.orbstack/shell/completions/zsh"(N) $fpath)
+fpath=(
+  "$HOME/.orbstack/shell/completions/zsh"(N)
+  "/opt/homebrew/share/zsh/site-functions"(N)
+  $fpath
+)
 
 # Oh-My-Zsh
 export ZSH="$HOME/.oh-my-zsh"

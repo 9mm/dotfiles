@@ -14,9 +14,6 @@
       "$HOME/.claude.json.backup",
       "$HOME/Library/Keychains/login.keychain-db"
     ],
-    "read_file": [
-      "$HOME/.claude/CLAUDE.md"
-    ],
     "bypass_protection": [
       "$HOME/Library/Keychains/login.keychain-db"
     ]

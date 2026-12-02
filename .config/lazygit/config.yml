@@ -1,6 +1,5 @@
 # https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md#default
 
-commandLogSize: 6
 git:
   log:
     showGraph: when-maximised
@@ -9,6 +8,7 @@ git:
     - colorArg: always
       command: diff-so-fancy
 gui:
+  commandLogSize: 6
   showFileTree: false
   language: en
   timeFormat: Jan 2

@@ -2,7 +2,7 @@ extends html
 extends javascript
 
 snippet temp "template"
-  <template>$0</template>
+	<template>$0</template>
 
 snippet s "script setup (typescript)"
 	<script setup lang="ts">
@@ -71,4 +71,4 @@ snippet emitsi "emits with interface (typescript)"
 		$0
 	}
 
-	defineProps<${1}Emits>();
+	defineEmits<${1}Emits>();

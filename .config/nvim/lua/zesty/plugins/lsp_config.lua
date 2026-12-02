@@ -8,28 +8,9 @@ return {
     event = "LspAttach",
     config = function()
       require("fidget").setup({
-        notification = {
-          window = {
-            winblend = 0,
-          },
+        window = {
+          blend = 0,
         },
-      })
-    end
-  },
-  {
-    "seblj/nvim-echo-diagnostics",
-    enabled = false,
-    event = "VeryLazy",
-    config = function()
-      -- echo diagnostics to statusline
-      local echo_diagnostics = require("echo-diagnostics")
-      echo_diagnostics.setup({
-        show_diagnostic_number = true,
-        show_diagnostic_source = true,
-      })
-      vim.api.nvim_create_autocmd("CursorHold", {
-        pattern = { "*" },
-        callback = echo_diagnostics.echo_line_diagnostic,
       })
     end
   },
@@ -90,24 +71,42 @@ return {
         },
         biome = {},
         cssls = {
-          css = {
-            lint = { unknownAtRules = "ignore" },
-          }
+          settings = {
+            css = {
+              lint = { unknownAtRules = "ignore" },
+            },
+          },
         },
         html = {},
         jsonls = {},
         lua_ls = {
-          Lua = {
-            diagnostics = { globals = { "vim" } },
-            workspace = { checkThirdParty = "Disable" },
-            telemetry = { enable = false },
+          settings = {
+            Lua = {
+              diagnostics = { globals = { "vim" } },
+              workspace = { checkThirdParty = "Disable" },
+              telemetry = { enable = false },
+            },
           },
         },
-        pyright = {},
+        pyright = {
+          before_init = function(_, config)
+            local root = config.root_dir or vim.fn.getcwd()
+            local venv_python = vim.fs.joinpath(root, ".venv", "bin", "python")
+            if vim.uv.fs_stat(venv_python) then
+              config.settings = config.settings or {}
+              config.settings.python = config.settings.python or {}
+              config.settings.python.pythonPath = venv_python
+            end
+          end,
+        },
         solargraph = {},
         tailwindcss = {
-          suggestions = false,
           filetypes = { "css", "eruby", "html", "postcss", "vue" },
+          settings = {
+            tailwindCSS = {
+              suggestions = false,
+            },
+          },
         },
         yamlls = {},
       }
@@ -120,30 +119,11 @@ return {
 
       -- configure lsp servers
       for server_name, server_config in pairs(servers) do
-        -- for migrated servers, set configuration using vim.lsp.config
-        local opts = {
+        vim.lsp.config(server_name, vim.tbl_extend("force", {
           capabilities = capabilities,
           on_attach = on_attach,
-          settings = server_config,
-        }
-        if server_config.filetypes then
-          opts.filetypes = server_config.filetypes
-        end
-        vim.lsp.config(server_name, opts)
+        }, server_config))
       end
-
-      -- point pyright at a project-local uv/venv interpreter when one exists
-      vim.lsp.config("pyright", {
-        before_init = function(_, config)
-          local root = config.root_dir or vim.fn.getcwd()
-          local venv_python = vim.fs.joinpath(root, ".venv", "bin", "python")
-          if vim.uv.fs_stat(venv_python) then
-            config.settings = config.settings or {}
-            config.settings.python = config.settings.python or {}
-            config.settings.python.pythonPath = venv_python
-          end
-        end,
-      })
 
       require("mason").setup({
         ui = {

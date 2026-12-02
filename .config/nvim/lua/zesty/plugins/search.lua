@@ -25,56 +25,38 @@ return {
     keys = {
       {
         "n",
+        [[<Cmd>execute('normal! ' . v:count1 . 'nzz')<CR><Cmd>lua require('hlslens').start()<CR>]],
         mode = { "n" },
-        function()
-          vim.cmd("execute 'normal! ' .. v:count1 .. 'n'")
-          require('hlslens').start()
-        end,
         desc = "Next search",
       },
       {
         "N",
+        [[<Cmd>execute('normal! ' . v:count1 . 'Nzz')<CR><Cmd>lua require('hlslens').start()<CR>]],
         mode = { "n" },
-        function()
-          vim.cmd("execute 'normal! ' .. v:count1 .. 'N'")
-          require('hlslens').start()
-        end,
         desc = "Previous search",
       },
       {
         "*",
+        [[*<Cmd>lua require('hlslens').start()<CR>]],
         mode = { "n" },
-        function()
-          vim.cmd("normal! *")
-          require('hlslens').start()
-        end,
         desc = "Search word under cursor",
       },
       {
         "#",
+        [[#<Cmd>lua require('hlslens').start()<CR>]],
         mode = { "n" },
-        function()
-          vim.cmd("normal! #")
-          require('hlslens').start()
-        end,
         desc = "Search word under cursor backwards",
       },
       {
         "g*",
+        [[g*<Cmd>lua require('hlslens').start()<CR>]],
         mode = { "n" },
-        function()
-          vim.cmd("normal! g*")
-          require('hlslens').start()
-        end,
         desc = "Search whole word under cursor",
       },
       {
         "g#",
+        [[g#<Cmd>lua require('hlslens').start()<CR>]],
         mode = { "n" },
-        function()
-          vim.cmd("normal! g#")
-          require('hlslens').start()
-        end,
         desc = "Search whole word under cursor backwards",
       },
     }

@@ -30,6 +30,7 @@
       "$HOME/.bundle/config",
       "$HOME/.ssh/config",
       "$HOME/.ssh/known_hosts",
+      "$XDG_CONFIG_HOME/agents/AGENTS.md",
       "$XDG_CONFIG_HOME/settings",
       "$XDG_CONFIG_HOME/tool_state"
     ],

@@ -82,7 +82,7 @@ return {
       function()
         require("telescope.builtin").find_files({
           find_command = function()
-            -- rg in find_files and live_grep respect ~/.ripgreprc
+            -- rg in find_files and live_grep respect $RIPGREP_CONFIG_PATH
             -- for project-specific settings, use .rgignore and .gitignore
             -- the following flags are prepended if for some reason you need to override
             -- defaults specific to neovim find_files

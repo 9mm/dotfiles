@@ -9,9 +9,6 @@
     "read": [
       "$HOME/.gemini",
       "$HOME/.t3/tools/antigravity-acp"
-    ],
-    "read_file": [
-      "$HOME/.gemini/GEMINI.md"
     ]
   }
 }

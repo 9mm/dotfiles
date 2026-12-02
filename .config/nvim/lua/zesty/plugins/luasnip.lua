@@ -14,8 +14,10 @@ return {
       update_events = "TextChanged,TextChangedI",
     })
 
+    local snippets_dir = vim.fn.stdpath("config") .. "/snippets"
+
     require("luasnip.loaders.from_snipmate").lazy_load({
-      paths = "~/.config/nvim/snippets",
+      paths = snippets_dir,
     })
 
     vim.keymap.set(
@@ -28,7 +30,7 @@ return {
               return {
                 {
                   "$CONFIG/" .. ft .. ".snippets",
-                  string.format("%s/%s.snippets", "~/.config/nvim/snippets", ft),
+                  string.format("%s/%s.snippets", snippets_dir, ft),
                 }
               }
             end

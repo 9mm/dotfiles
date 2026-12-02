@@ -2,3 +2,4 @@
 *.log
 __pycache__/
 .config/nono/groups
+.config/nono/profile-drafts/
