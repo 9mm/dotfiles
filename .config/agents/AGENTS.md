@@ -11,7 +11,7 @@
 - Test critical behavior, invariants, state transitions, and failure paths, not superficial copy, tautologies, or implementation trivia. A passing test suite must give real confidence that a complex app will not crash, corrupt state, or lose money in production.
 - Prefer well-maintained, battle-tested libraries over hand-rolled code.
 - Read the official online documentation in full for libraries, SDKs, APIs, and configs before writing code. Never skim or guess from training memory.
-- Never commit unless asked.
+- Use conventional commits when committing, never include co-authored metadata. Ask before committing the first time.
 - Never run `rm` or `rmdir` with variables, interpolation, or globs.
 - Never use mdash, middot or any other AI prose slop nonsense.
 
