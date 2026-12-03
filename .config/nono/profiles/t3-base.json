@@ -23,6 +23,7 @@
       "$HOME/.t3/userdata/device/bin",
       "$HOME/.t3/userdata/device/hosts",
       "$HOME/.t3/userdata/device/targets",
+      "$HOME/.t3/userdata/secrets/files",
       "$HOME/.t3/tools/agent-device",
       "$HOME/.paper",
       "$HOME/Library/Android/sdk",
