@@ -2,6 +2,7 @@
 
 - Reason axiomatically from first principles.
 - Validate at boundaries and trust invariants inside (no defensive coding against impossible states).
+- Trace clusters of bugs and copy-paste drift back to their systemic root cause before editing; never ship a pile of one-off patches when one shared invariant fixes the whole class.
 - Fail fast and loud: never swallow errors, silently fall back, or hide broken state. Exceptions belong in error tracking. Use TigerStyle assertions on critical invariants and complex state transitions.
 - Make illegal states unrepresentable. Model the domain directly with clear ownership and a single source of truth.
 - Zero speculative abstraction: simplest direct implementation first. Only add wrappers or indirection when there is a concrete need.
@@ -12,6 +13,9 @@
 - Prefer well-maintained, battle-tested libraries over hand-rolled code.
 - Read the official online documentation in full for libraries, SDKs, APIs, and configs before writing code. Never skim or guess from training memory.
 - Use conventional commits when committing, never include co-authored metadata. Ask before committing the first time.
+- Never invent silent fallbacks, placeholder defaults, or compatibility shims to hide missing config, env vars, or incomplete refactors. Fix the contract or fail loudly.
+- Never be lazy with exact answers: look up concrete values, env vars, endpoints, and configs from the codebase, CLI, or official docs instead of returning vague placeholders.
+- Skeptically verify every claim from subagents, audits, or prior context directly against the code before acting; discard false positives ruthlessly.
 - Never run `rm` or `rmdir` with variables, interpolation, or globs.
 - Never use mdash, middot or any other AI prose slop nonsense.
 
