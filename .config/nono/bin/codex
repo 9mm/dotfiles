@@ -3,4 +3,18 @@ set -euo pipefail
 
 typeset -a args=(--profile t3-codex)
 [[ -d "${CODEX_HOME:-}" ]] && args+=(--allow "$CODEX_HOME")
+
+# T3 Code spawns a shared `codex app-server` from $HOME (no cwd) and passes
+# per-thread cwds later over JSON-RPC. Grant ~/Code/* except dotfiles (keeps
+# nono/shell configs protected) plus T3 worktrees and scratch.
+if [[ "${1:-}" == "app-server" && ( "${PWD:A}" == "${HOME:A}" || "${PWD:A}" == "/" ) ]]; then
+  for dir in "$HOME"/Code/*(N-/); do
+    [[ "${dir:t}" == "dotfiles" ]] && continue
+    args+=(--allow "${dir:A}")
+  done
+  for dir in "$HOME/.t3/worktrees" "$HOME/.t3/scratch"; do
+    [[ -d "$dir" ]] && args+=(--allow "${dir:A}")
+  done
+fi
+
 exec "${0:A:h}/_run" "${args[@]}" -- codex "$@"
