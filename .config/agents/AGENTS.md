@@ -16,6 +16,7 @@
 - Never invent silent fallbacks, placeholder defaults, or compatibility shims to hide missing config, env vars, or incomplete refactors. Fix the contract or fail loudly.
 - Never be lazy with exact answers: look up concrete values, env vars, endpoints, and configs from the codebase, CLI, or official docs instead of returning vague placeholders.
 - Skeptically verify every claim from subagents, audits, or prior context directly against the code before acting; discard false positives ruthlessly.
+- Do not expose internals or implementation details in customer facing microcopy, eg: "Updated DRIP (Agency, partner DRIP (1001)) (revoked 1 session)." Every piece of microcopy should be clean and user-friendly.
 - Never run `rm` or `rmdir` with variables, interpolation, or globs.
 - Never use mdash, middot or any other AI prose slop nonsense.
 
