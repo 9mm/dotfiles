@@ -76,5 +76,9 @@
     "unix_socket": [
       "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
     ]
-  }
+  },
+  "unsafe_macos_seatbelt_rules": [
+    "(allow mach-register (global-name-prefix \"org.chromium.Chromium.MachPortRendezvousServer\"))",
+    "(allow mach-lookup (global-name-prefix \"org.chromium.Chromium.MachPortRendezvousServer\"))"
+  ]
 }
