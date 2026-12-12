@@ -79,6 +79,9 @@
   },
   "unsafe_macos_seatbelt_rules": [
     "(allow mach-register (global-name-prefix \"org.chromium.Chromium.MachPortRendezvousServer\"))",
-    "(allow mach-lookup (global-name-prefix \"org.chromium.Chromium.MachPortRendezvousServer\"))"
+    "(allow mach-lookup (global-name-prefix \"org.chromium.Chromium.MachPortRendezvousServer\"))",
+    "(allow generic-issue-extension (extension-class \"com.apple.webkit.mach-bootstrap\"))",
+    "(allow mach-issue-extension (extension-class \"com.apple.webkit.extension.mach\"))",
+    "(allow file-issue-extension (extension-class \"com.apple.app-sandbox.read\") (regex #\"^/Users/[^/]+/Library/Caches/ms-playwright(/|$)\"))"
   ]
 }
