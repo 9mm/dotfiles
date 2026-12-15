@@ -110,7 +110,7 @@ ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
-for s in n build-neovide; do
+for s in n build-neovide hide-ax-icon; do
   ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
 done
 
@@ -181,6 +181,18 @@ Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 C
 ```bash
 # hide ~/OrbStack volume from Finder and sidebar
 orb config set mount_hide_shared true
+```
+
+### Experimental NS Changes (macOS 27.3)
+
+`hide-ax-icon` hides the macOS 27.3 System & App Protection Override fallback menu bar icon (`AXVisualSupportAgent`) without a third-party app. It writes `NSStatusItem VisibleCC Item-0 = false` (`-currentHost`) on `com.apple.accessibility.AXVisualSupportAgent`, marks it `isAllowed = false` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` (`trackedApplications`), and triggers a live `MenuBarAgent` transition.
+
+Run from iTerm2 (requires Full Disk Access; may need re-running after a reboot):
+
+```bash
+hide-ax-icon         # hide icon
+hide-ax-icon status  # inspect current state
+hide-ax-icon revert  # restore macOS defaults
 ```
 
 ### Neovide from source

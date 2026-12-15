@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Hide or restore macOS 27.3's System & App Protection Override menu bar icon.
+
+Experimental workaround for AXVisualSupportAgent:
+  1. Sets NSStatusItem VisibleCC Item-0 = false (-currentHost).
+  2. Marks AXVisualSupportAgent as isAllowed = false in Control Center's
+     trackedApplications allowlist (requires Full Disk Access, e.g. iTerm2).
+  3. Triggers a live allowed -> disallowed transition so MenuBarAgent drops
+     the icon without needing a third-party app.
+"""
+
+from __future__ import annotations
+
+import plistlib
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+TARGET_BUNDLE_ID = "com.apple.accessibility.AXVisualSupportAgent"
+STATUS_ITEM_KEY = "NSStatusItem VisibleCC Item-0"
+
+CC_PREFS_DIR = (
+    Path.home()
+    / "Library/Group Containers/group.com.apple.controlcenter/Library/Preferences"
+)
+CC_DOMAIN = CC_PREFS_DIR / "group.com.apple.controlcenter"
+CC_PLIST = CC_PREFS_DIR / "group.com.apple.controlcenter.plist"
+
+
+def require_fda() -> None:
+    try:
+        with CC_PLIST.open("rb") as f:
+            f.read(1)
+    except PermissionError:
+        raise SystemExit(
+            "Full Disk Access required to read Control Center preferences.\n"
+            "Run this from iTerm2 (or grant your terminal Full Disk Access in\n"
+            "System Settings > Privacy & Security > Full Disk Access)."
+        )
+    except FileNotFoundError:
+        raise SystemExit(f"Control Center plist not found: {CC_PLIST}")
+
+
+def read_visible_cc() -> str | None:
+    proc = subprocess.run(
+        ["/usr/bin/defaults", "-currentHost", "read", TARGET_BUNDLE_ID, STATUS_ITEM_KEY],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.strip()
+
+
+def read_tracked() -> list:
+    proc = subprocess.run(
+        ["/usr/bin/defaults", "export", str(CC_DOMAIN), "-"],
+        capture_output=True,
+        check=True,
+    )
+    assert proc.stdout, "defaults export returned empty output"
+    outer = plistlib.loads(proc.stdout)
+    assert isinstance(outer, dict) and outer, (
+        "Control Center plist exported empty (missing Full Disk Access?)"
+    )
+    raw = outer.get("trackedApplications")
+    if raw is None:
+        return []
+    assert isinstance(raw, bytes), (
+        f"Expected bytes for trackedApplications, got {type(raw).__name__}"
+    )
+    arr = plistlib.loads(raw)
+    assert isinstance(arr, list) and len(arr) % 2 == 0, (
+        "Unexpected trackedApplications structure"
+    )
+    return arr
+
+
+def write_tracked(arr: list) -> None:
+    data = plistlib.dumps(arr, fmt=plistlib.FMT_BINARY)
+    subprocess.run(
+        [
+            "/usr/bin/defaults",
+            "write",
+            str(CC_DOMAIN),
+            "trackedApplications",
+            "-data",
+            data.hex(),
+        ],
+        check=True,
+    )
+
+
+def entry_bundle_id(key: object) -> str | None:
+    if not isinstance(key, dict):
+        return None
+    bundle = key.get("bundle")
+    if not isinstance(bundle, dict):
+        return None
+    bid = bundle.get("_0")
+    return bid if isinstance(bid, str) else None
+
+
+def get_tracked_allowed() -> bool | None:
+    arr = read_tracked()
+    for i in range(0, len(arr), 2):
+        if entry_bundle_id(arr[i]) == TARGET_BUNDLE_ID:
+            val = arr[i + 1]
+            if isinstance(val, dict) and isinstance(val.get("isAllowed"), bool):
+                return val["isAllowed"]
+            return None
+    return None
+
+
+def set_tracked_entry(allowed: bool) -> None:
+    arr = read_tracked()
+    for i in range(0, len(arr), 2):
+        if entry_bundle_id(arr[i]) == TARGET_BUNDLE_ID:
+            del arr[i : i + 2]
+            break
+    key_dict = {"bundle": {"_0": TARGET_BUNDLE_ID}}
+    val_dict = {
+        "isAllowed": allowed,
+        "location": key_dict,
+        "menuItemLocations": [key_dict],
+    }
+    arr[0:0] = [key_dict, val_dict]
+    write_tracked(arr)
+
+
+def remove_tracked_entry() -> bool:
+    arr = read_tracked()
+    for i in range(0, len(arr), 2):
+        if entry_bundle_id(arr[i]) == TARGET_BUNDLE_ID:
+            del arr[i : i + 2]
+            write_tracked(arr)
+            return True
+    return False
+
+
+def menubar_pid() -> int | None:
+    proc = subprocess.run(
+        ["/usr/bin/pgrep", "-x", "MenuBarAgent"],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return None
+    return int(proc.stdout.strip().splitlines()[0])
+
+
+def restart_menubar_agent() -> None:
+    old_pid = menubar_pid()
+    subprocess.run(["/usr/bin/killall", "MenuBarAgent"], stderr=subprocess.DEVNULL)
+    deadline = time.monotonic() + 5.0
+    while time.monotonic() < deadline:
+        pid = menubar_pid()
+        if pid is not None and pid != old_pid:
+            time.sleep(1.5)
+            return
+        time.sleep(0.1)
+
+
+def cmd_status() -> None:
+    require_fda()
+    vis = read_visible_cc()
+    allowed = get_tracked_allowed()
+    print(f"VisibleCC ({TARGET_BUNDLE_ID}): {vis if vis is not None else 'unset'}")
+    print(
+        f"trackedApplications isAllowed: "
+        f"{'not present' if allowed is None else str(allowed).lower()}"
+    )
+
+
+def cmd_hide() -> None:
+    require_fda()
+    changed = False
+
+    if read_visible_cc() != "0":
+        subprocess.run(
+            [
+                "/usr/bin/defaults",
+                "-currentHost",
+                "write",
+                TARGET_BUNDLE_ID,
+                STATUS_ITEM_KEY,
+                "-bool",
+                "false",
+            ],
+            check=True,
+        )
+        changed = True
+
+    if get_tracked_allowed() is not False:
+        set_tracked_entry(False)
+        changed = True
+
+    if changed:
+        restart_menubar_agent()
+
+    # Live allowed -> disallowed flip so MenuBarAgent unregisters the icon's scene
+    set_tracked_entry(True)
+    time.sleep(1.5)
+    set_tracked_entry(False)
+
+    print("Hidden AXVisualSupportAgent menu bar icon.")
+
+
+def cmd_revert() -> None:
+    require_fda()
+
+    if read_visible_cc() is not None:
+        subprocess.run(
+            [
+                "/usr/bin/defaults",
+                "-currentHost",
+                "delete",
+                TARGET_BUNDLE_ID,
+                STATUS_ITEM_KEY,
+            ],
+            check=True,
+        )
+
+    remove_tracked_entry()
+    restart_menubar_agent()
+    print("Reverted AXVisualSupportAgent menu bar settings to macOS defaults.")
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    cmd = args[0] if args else "hide"
+    if len(args) > 1 or cmd in {"-h", "--help", "help"}:
+        print("Usage: hide-ax-icon [hide | status | revert]")
+        sys.exit(0 if cmd in {"-h", "--help", "help"} else 2)
+
+    if cmd == "hide":
+        cmd_hide()
+    elif cmd == "status":
+        cmd_status()
+    elif cmd == "revert":
+        cmd_revert()
+    else:
+        raise SystemExit(f"Unknown command: {cmd}\nUsage: hide-ax-icon [hide | status | revert]")
+
+
+if __name__ == "__main__":
+    main()
