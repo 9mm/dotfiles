@@ -4,7 +4,7 @@ alias z="lazygit"
 alias brewup="brew upgrade && brew autoremove && brew cleanup"
 
 # Q
-alias q="rlwrap -p'Cyan' -r -s 1000000 -H ~/.q_history q"
+alias q='rlwrap -pCyan -r -s 1000000 -H "$XDG_STATE_HOME/q/history" q'
 
 # Socket Firewall
 alias pnpm="sfw pnpm"

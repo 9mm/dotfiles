@@ -5,6 +5,7 @@ path=(
   "$HOME/.local/bin"(N)
   "$HOME/.cargo/bin"(N)
   "$XDG_DATA_HOME/pnpm/bin"(N)
+  "$QHOME/bin"(N)
   "$ANDROID_HOME/cmdline-tools/latest/bin"(N)
   "$ANDROID_HOME/platform-tools"(N)
   "$ANDROID_HOME/emulator"(N)

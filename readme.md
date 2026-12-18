@@ -95,13 +95,13 @@ git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/
 Sign into GitHub Desktop and clone this repo to `~/Code/dotfiles`, then symlink:
 
 ```bash
-mkdir -p ~/.config ~/.local/bin ~/.cache/zsh ~/.bundle ~/.gemini ~/.claude ~/.codex ~/Library/LaunchAgents
+mkdir -p ~/.config ~/.local/bin ~/.local/state/q ~/.cache/zsh ~/.bundle ~/.gemini ~/.claude ~/.codex ~/Library/LaunchAgents
 
 for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp; do
+for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp kx; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 
@@ -182,6 +182,21 @@ Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 C
 # hide ~/OrbStack volume from Finder and sidebar
 orb config set mount_hide_shared true
 ```
+
+### KDB-X (q)
+
+Download `m64.zip` from `portal.dl.kx.com` (`Raw Assets > kdb-x > kdb-x`) and grab your base64 `kc.lic` from the KX Developer Center:
+
+```bash
+mkdir -p "$QHOME"/{bin,q,lib,mod/kx}
+unzip -p ~/Downloads/m64.zip m64/q > "$QHOME/bin/q"
+chmod 755 "$QHOME/bin/q"
+xattr -c "$QHOME/bin/q"
+printf '%s' '<BASE64_KC_LIC>' | base64 -d > "$QHOME/kc.lic"
+chmod 600 "$QHOME/kc.lic"
+```
+
+Telemetry is disabled via `~/.config/kx/config` (`QCFG`) and `KX_UPLOAD_TELEMETRY=NO` in `.zshenv`.
 
 ### Experimental NS Changes (macOS 27.3)
 

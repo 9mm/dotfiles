@@ -7,5 +7,8 @@ export XDG_CACHE_HOME="$HOME/.cache"
 export HOMEBREW_NO_ENV_HINTS="1"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
+export QHOME="$XDG_DATA_HOME/kx"
+export QCFG="$XDG_CONFIG_HOME/kx/config"
+export KX_UPLOAD_TELEMETRY="NO"
 
 source "$XDG_CONFIG_HOME/zsh/path.zsh"
