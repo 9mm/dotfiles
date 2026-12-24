@@ -12,3 +12,4 @@ uv = "latest"
 "github:SocketDev/sfw-free" = { version = "latest", bin = "sfw" }
 "npm:mcp-remote" = "latest"
 "pypi:yt-dlp" = { version = "latest", extras = "default,curl-cffi" }
+pitchfork = "latest"
