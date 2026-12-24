@@ -1,9 +1,8 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-root="$HOME/.t3/tools/antigravity-acp/darwin-arm64"
-release_id="$(jq -er '.releaseId' "$root/active.json")"
+bin="$("$HOME/.local/bin/agy" --prepare "$@")"
 
 typeset -a args=(--profile t3-agy)
 [[ -d "${GEMINI_HOME:-}" ]] && args+=(--allow "$GEMINI_HOME")
-exec "${0:A:h}/_run" "${args[@]}" -- "$root/versions/$release_id/antigravity" "$@"
+exec "${0:A:h}/_run" "${args[@]}" -- "$bin" "$@"

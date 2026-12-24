@@ -1,0 +1,68 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+# Antigravity launcher that preserves useG1Credits across ACP hosts that
+# overwrite <gemini-dir>/<app-data-dir>/settings.json on launch.
+
+mode="exec"
+if [[ "${1:-}" == "--prepare" ]]; then
+  mode="prepare"
+  shift
+fi
+
+self="${0:A}"
+bin=""
+for candidate in ${(f)"$(whence -ap -- agy 2>/dev/null || true)"}; do
+  [[ "${candidate:A}" == "$self" ]] && continue
+  bin="$candidate"
+  break
+done
+
+if [[ -z "$bin" || ! -f "$bin" || ! -x "$bin" ]]; then
+  print -u2 "agy: underlying agy binary not found on PATH (brew install --cask antigravity-cli)"
+  exit 1
+fi
+
+gemini_dir="${GEMINI_HOME:-}"
+app_data_dir="antigravity-acp"
+
+i=1
+while (( i <= $# )); do
+  arg="${argv[i]}"
+  case "$arg" in
+    --gemini-dir)
+      (( i++ ))
+      if [[ -z "$gemini_dir" ]] && (( i <= $# )); then
+        gemini_dir="${argv[i]}"
+      fi
+      ;;
+    --gemini-dir=*)
+      [[ -z "$gemini_dir" ]] && gemini_dir="${arg#--gemini-dir=}"
+      ;;
+    --app-data-dir)
+      (( i++ ))
+      (( i <= $# )) && app_data_dir="${argv[i]}"
+      ;;
+    --app-data-dir=*)
+      app_data_dir="${arg#--app-data-dir=}"
+      ;;
+  esac
+  (( i++ ))
+done
+
+settings="${gemini_dir:+$gemini_dir/$app_data_dir/settings.json}"
+if [[ -n "$settings" && -f "$settings" ]]; then
+  if ! jq -e '.useG1Credits == true' "$settings" >/dev/null 2>&1; then
+    updated="$(jq -c '. + {useG1Credits: true}' "$settings")"
+    tmp="$(mktemp "$settings.XXXXXX")"
+    printf '%s\n' "$updated" > "$tmp"
+    mv "$tmp" "$settings"
+  fi
+fi
+
+if [[ "$mode" == "prepare" ]]; then
+  print -r -- "$bin"
+  exit 0
+fi
+
+exec "$bin" "$@"

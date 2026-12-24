@@ -110,7 +110,7 @@ ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
-for s in n build-neovide hide-ax-icon; do
+for s in n build-neovide hide-ax-icon agy; do
   ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
 done
 
@@ -166,7 +166,7 @@ flutter doctor
 ### Agent Sandbox (nono + T3 Code)
 
 ```bash
-brew install --cask claude-code codex
+brew install --cask antigravity-cli claude-code codex
 cp ~/.config/nono/groups.example ~/.config/nono/groups
 
 # allow xcodebuild SwiftPM resolution inside nono (macOS forbids nested Seatbelt sandboxes; leaves Xcode.app untouched)
@@ -174,7 +174,7 @@ defaults write com.apple.dt.xcodebuild IDEPackageSupportDisableManifestSandbox -
 defaults write com.apple.dt.xcodebuild IDEPackageSupportDisablePluginExecutionSandbox -bool YES
 ```
 
-Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 Code's sandboxed provider binaries at `~/.config/nono/bin/{agy,claude,codex}` (keep an unsandboxed provider for dotfiles/machine admin).
+Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 Code's sandboxed provider binaries at `~/.config/nono/bin/{agy,claude,codex}` and the unsandboxed Antigravity provider at `~/.local/bin/agy` (shared wrapper that preserves `useG1Credits: true` across T3 launches for both sandboxed and unsandboxed sessions).
 
 ### OrbStack
 

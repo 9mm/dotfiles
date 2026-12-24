@@ -7,8 +7,7 @@
   "extends": "t3-base",
   "filesystem": {
     "read": [
-      "$HOME/.gemini",
-      "$HOME/.t3/tools/antigravity-acp"
+      "$HOME/.gemini"
     ]
   }
 }
