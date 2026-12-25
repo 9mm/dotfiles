@@ -8,6 +8,7 @@
 - Zero speculative abstraction: simplest direct implementation first. Only add wrappers or indirection when there is a concrete need.
 - No leaky abstractions. Keep responsibilities cohesive and decoupled.
 - Treat naming, idioms, and directory symmetry as first-class design.
+- Write in verbal style as opposed to nominal style.
 - Fix root causes, never workarounds. Surface structural rot instead of patching around it, without refactoring unrelated code unasked.
 - Test critical behavior, invariants, state transitions, and failure paths, not superficial copy, tautologies, or implementation trivia. A passing test suite must give real confidence that a complex app will not crash, corrupt state, or lose money in production.
 - Prefer well-maintained, battle-tested libraries over hand-rolled code.
