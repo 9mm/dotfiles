@@ -101,7 +101,7 @@ for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp kx; do
+for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp kx postgres; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 
@@ -181,6 +181,14 @@ Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 C
 ```bash
 # hide ~/OrbStack volume from Finder and sidebar
 orb config set mount_hide_shared true
+```
+
+### Postgres.app
+
+Append the dotfiles override include to Postgres.app's `postgresql.conf` (disables production crash-durability overhead to prevent heavy SSD write amplification during local parallel test DB runs):
+
+```bash
+echo "include_if_exists = '$HOME/.config/postgres/local.conf'" >> "$HOME/Library/Application Support/Postgres/var-19/postgresql.conf"
 ```
 
 ### KDB-X (q)
