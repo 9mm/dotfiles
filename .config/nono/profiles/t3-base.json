@@ -21,6 +21,7 @@
       "$XDG_CONFIG_HOME/ripgrep",
       "$XDG_CONFIG_HOME/kx",
       "$XDG_DATA_HOME/kx",
+      "$HOME/Code/candyland",
       "$HOME/.t3/userdata/attachments",
       "$HOME/.t3/userdata/device/bin",
       "$HOME/.t3/userdata/device/hosts",

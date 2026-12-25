@@ -109,6 +109,7 @@ ln -sfn "$HOME/Code/dotfiles/.bundle/config" "$HOME/.bundle/config"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+ln -sfn "$HOME/Code/candyland/skills" "$HOME/.gemini/config/skills"
 
 for s in n build-neovide hide-ax-icon agy; do
   ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
