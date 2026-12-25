@@ -95,7 +95,7 @@ git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/
 Sign into GitHub Desktop and clone this repo to `~/Code/dotfiles`, then symlink:
 
 ```bash
-mkdir -p ~/.config ~/.local/bin ~/.local/state/q ~/.cache/zsh ~/.bundle ~/.gemini ~/.claude ~/.codex ~/Library/LaunchAgents
+mkdir -p ~/.config ~/.local/bin ~/.local/state/q ~/.cache/zsh ~/.bundle ~/.agents ~/.gemini/config ~/.claude/skills ~/.codex ~/Library/LaunchAgents
 
 for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
@@ -110,6 +110,10 @@ ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 ln -sfn "$HOME/Code/dotfiles/.config/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 ln -sfn "$HOME/Code/candyland/skills" "$HOME/.gemini/config/skills"
+ln -sfn "$HOME/Code/candyland/skills" "$HOME/.agents/skills"
+for d in "$HOME/Code/candyland/skills"/*; do
+  ln -sfn "$d" "$HOME/.claude/skills/$(basename "$d")"
+done
 
 for s in n build-neovide hide-ax-icon agy; do
   ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
