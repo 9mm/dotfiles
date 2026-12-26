@@ -25,3 +25,50 @@
 
 - In T3, call `send_to_user` for any reply, link, or question the user must read before a turn or background task finishes.
 - Manage MCP servers via T3 Code's `t3_mcp_server_update` (never per-provider configs); wrap OAuth HTTP MCPs with `mcp-remote` so Antigravity shares auth.
+
+# Model Roles
+
+Single source of truth for delegating work.
+
+- Never assign `claude-opus-5-6` to write repo code (read-only review and judging only).
+- `gpt-6.2-astra` is located under `orchestrator_capabilities(search="6.2")` (omitted from the default short catalog).
+- Never downgrade reasoning levels.
+
+```text
+feature, refactoring:       gemini-4-neon-xhigh
+bug-fix:                    gemini-4-neon-xhigh
+perf-issue:                 gemini-4-neon-xhigh
+hillclimb:                  gemini-4-neon-xhigh
+judgment and prose:         gemini-4-neon-xhigh
+arena runners:              claude-opus-5-5-max, gpt-6.2-astra-max, gemini-4-neon-xhigh
+arena cross-judge pool:     gemini-4-neon-xhigh, claude-opus-5-6-max, gpt-6.2-astra-max
+swarm workers:              gemini-4-neon-high
+interrogate reviewers:      claude-opus-5-6-max, gpt-6.2-astra-max, gemini-4-neon-xhigh
+```
+
+# Model Guardrails
+
+Applies automatically to the named model unless the prompt explicitly overrides it.
+
+When delegating to a model below that has active guardrails, include its block verbatim in the task prompt.
+
+## claude-opus-5-5
+
+- No extra guardrails
+
+## claude-opus-5-6
+
+- STRICTLY FORBIDDEN unless explicitly requested:
+  - ZERO DB or code fuzzers
+  - ZERO randomized simulations
+  - ZERO large probe matrices
+  - ZERO scratch trial-fix re-runs, Python/C++ harnesses, or benchmarks
+  - ZERO compiling external repos or re-running the full workspace test suite
+
+## gpt-6.2-astra
+
+- No speculative scaffolding, compatibility shims, or defensive machinery for negligible edge cases
+
+## gemini-4-neon
+
+- No extra guardrails
