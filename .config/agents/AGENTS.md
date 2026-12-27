@@ -85,7 +85,7 @@ When delegating to a model below that has active guardrails, include its block v
 
 ## gpt-6.2-astra
 
-- No speculative scaffolding, compatibility shims, or defensive machinery for negligible edge cases
+- No extra guardrails
 
 ## gemini-4-neon
 
