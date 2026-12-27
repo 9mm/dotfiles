@@ -101,7 +101,7 @@ for f in .hushlogin .zshenv .zprofile .zshrc .npmrc .gemrc .rubocop.yml; do
   ln -sfn "$HOME/Code/dotfiles/$f" "$HOME/$f"
 done
 
-for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp kx postgres; do
+for d in agents zsh neovide mise nvim git lazygit pnpm uv ripgrep visidata nono yt-dlp kx postgres hide-ax-icon; do
   ln -sfn "$HOME/Code/dotfiles/.config/$d" "$HOME/.config/$d"
 done
 
@@ -115,7 +115,7 @@ for d in "$HOME/Code/candyland/skills"/*; do
   ln -sfn "$d" "$HOME/.claude/skills/$(basename "$d")"
 done
 
-for s in n build-neovide hide-ax-icon agy; do
+for s in n build-neovide build-hide-ax-icon agy; do
   ln -sfn "$HOME/Code/dotfiles/.local/bin/$s" "$HOME/.local/bin/$s"
 done
 
@@ -211,16 +211,25 @@ chmod 600 "$QHOME/kc.lic"
 
 Telemetry is disabled via `~/.config/kx/config` (`QCFG`) and `KX_UPLOAD_TELEMETRY=NO` in `.zshenv`.
 
-### Experimental NS Changes (macOS 27.3)
+### Experimental NS Changes (macOS 27.3+)
 
-`hide-ax-icon` hides the macOS 27.3 System & App Protection Override fallback menu bar icon (`AXVisualSupportAgent`) without a third-party app. It writes `NSStatusItem VisibleCC Item-0 = false` (`-currentHost`) on `com.apple.accessibility.AXVisualSupportAgent`, marks it `isAllowed = false` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` (`trackedApplications`), and triggers a live `MenuBarAgent` transition.
+`hide-ax-icon` hides the macOS 27.3+ System & App Protection Override fallback menu bar icon (`AXVisualSupportAgent`) without a third-party app. It flips `AXVisualSupportAgent` from `isAllowed = true` to `false` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` (`trackedApplications`), triggering a live `MenuBarAgent` transition that drops the icon.
 
-Run from iTerm2 (requires Full Disk Access; may need re-running after a reboot):
+Build the Swift binary from `~/.config/hide-ax-icon/main.swift` into `~/.local/bin/hide-ax-icon` and enable the LaunchAgent:
 
 ```bash
-hide-ax-icon         # hide icon
+build-hide-ax-icon
+ln -sfn "$HOME/Code/dotfiles/Library/LaunchAgents/local.hide-ax-icon.plist" "$HOME/Library/LaunchAgents/local.hide-ax-icon.plist"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.hide-ax-icon.plist"
+```
+
+Then grant Full Disk Access to `~/.local/bin/hide-ax-icon` in System Settings > Privacy & Security > Full Disk Access (press `Cmd+Shift+G` in the file picker). The LaunchAgent auto-hides the icon at login and whenever macOS recreates it (wake, display change, or app restart). If you edit `main.swift` and rebuild, toggle Full Disk Access off and back on once.
+
+```bash
+hide-ax-icon         # hide icon once
 hide-ax-icon status  # inspect current state
 hide-ax-icon revert  # restore macOS defaults
+hide-ax-icon watch   # run event-driven watcher (used by LaunchAgent)
 ```
 
 ### Neovide from source

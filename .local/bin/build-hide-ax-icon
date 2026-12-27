@@ -1,0 +1,21 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+src="${XDG_CONFIG_HOME:-$HOME/.config}/hide-ax-icon/main.swift"
+dest="$HOME/.local/bin/hide-ax-icon"
+tmp="${dest}.tmp.$$"
+
+trap '[ -e "$tmp" ] && unlink "$tmp" || true' EXIT
+
+mkdir -p "$(dirname "$dest")"
+swiftc -O -warnings-as-errors "$src" -o "$tmp"
+chmod 755 "$tmp"
+codesign --force --sign - --identifier local.hide-ax-icon "$tmp"
+mv -f "$tmp" "$dest"
+
+print "Installed $dest"
+
+if launchctl print "gui/$(id -u)/local.hide-ax-icon" >/dev/null 2>&1; then
+  launchctl kickstart -k "gui/$(id -u)/local.hide-ax-icon"
+  print "Restarted LaunchAgent local.hide-ax-icon (toggle Full Disk Access off/on once if the binary changed)"
+fi
