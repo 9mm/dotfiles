@@ -4,7 +4,17 @@
 1 owner
 1 brain
 
+* * *
+
 Nothing downstream fights upstream
+
+* * *
+
+Before any change enters the system, ask three plain questions:
+
+1. What real failure happens in production without it?
+2. Who calls it, and does their reaction quietly birth a second brain?
+3. Does it remove a split or enforce an owner, or invent a new layer?
 
 # Rules
 
