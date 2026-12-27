@@ -1,3 +1,11 @@
+# Coherence
+
+1 source of truth
+1 owner
+1 brain
+
+Nothing downstream fights upstream
+
 # Rules
 
 - Reason axiomatically from first principles.
