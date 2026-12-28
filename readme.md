@@ -186,7 +186,6 @@ Edit `~/.config/nono/groups` to list related repos (gitignored), then point T3 C
 ```bash
 # hide ~/OrbStack volume from Finder and sidebar
 orb config set mount_hide_shared true
-orb config set app.start_at_login true
 
 # RAM-backed Postgres 19 test server (wired via TEST_DATABASE_URL in .zshenv)
 docker run -d --name pg-test --restart unless-stopped \
