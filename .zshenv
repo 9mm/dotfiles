@@ -10,5 +10,6 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 export QHOME="$XDG_DATA_HOME/kx"
 export QCFG="$XDG_CONFIG_HOME/kx/config"
 export KX_UPLOAD_TELEMETRY="NO"
+export TEST_DATABASE_URL="postgres://postgres@127.0.0.1:5433/postgres"
 
 source "$XDG_CONFIG_HOME/zsh/path.zsh"
