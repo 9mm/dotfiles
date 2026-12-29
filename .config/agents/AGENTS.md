@@ -1,7 +1,7 @@
 # Coherence
 
 1 source of truth
-1 owner
+1 owner per concern
 1 brain
 
 * * *
