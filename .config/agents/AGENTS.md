@@ -48,9 +48,7 @@ Before any change enters the system, ask three plain questions:
 
 Single source of truth for delegating work.
 
-- Never assign `claude-opus-5-6` to write repo code (read-only review and judging only).
-- `gpt-6.2-astra` is located under `orchestrator_capabilities(search="6.2")` (omitted from the default short catalog).
-- Never downgrade reasoning levels.
+Never downgrade reasoning levels.
 
 ```text
 feature, refactoring:       gemini-4-neon-xhigh
@@ -58,10 +56,10 @@ bug-fix:                    gemini-4-neon-xhigh
 perf-issue:                 gemini-4-neon-xhigh
 hillclimb:                  gemini-4-neon-xhigh
 judgment and prose:         gemini-4-neon-xhigh
-arena runners:              claude-opus-5-5-max, gpt-6.2-astra-max, gemini-4-neon-xhigh
-arena cross-judge pool:     gemini-4-neon-xhigh, claude-opus-5-6-max, gpt-6.2-astra-max
+arena runners:              gemini-4-neon-xhigh, gpt-6.3-astra-max, claude-opus-5-6-max
+arena cross-judge pool:     gemini-4-neon-xhigh, gpt-6.3-astra-max, claude-opus-5-6-max
 swarm workers:              gemini-4-neon-high
-interrogate reviewers:      claude-opus-5-6-max, gpt-6.2-astra-max, gemini-4-neon-xhigh
+interrogate reviewers:      gemini-4-neon-xhigh, gpt-6.3-astra-max, claude-opus-5-6-max
 ```
 
 # Model Guardrails
@@ -70,7 +68,7 @@ Applies automatically to the named model unless the prompt explicitly overrides 
 
 When delegating to a model below that has active guardrails, include its block verbatim in the task prompt.
 
-## claude-opus-5-5
+## claude-opus-5-6
 
 - No extra guardrails
 
@@ -83,7 +81,7 @@ When delegating to a model below that has active guardrails, include its block v
   - ZERO scratch trial-fix re-runs, Python/C++ harnesses, or benchmarks
   - ZERO compiling external repos or re-running the full workspace test suite
 
-## gpt-6.2-astra
+## gpt-6.3-astra
 
 - No extra guardrails
 
